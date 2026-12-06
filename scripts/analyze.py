@@ -25,7 +25,9 @@ json.dump(summ, open(f"{a.out}/{a.tag}_success_criterion.json", "w"), indent=1)
 rows = []
 for (noise, snr) in sorted({k[:2] for k in scored}, key=lambda c: (c[0], -(c[1] or 0))):
     keys = [k for k in scored if k[:2] == (noise, snr)]
-    rows.append(dict(noise=noise, snr=snr, **analysis.error_causes(scored, keys)))
+    ns = len({k[2] for k in keys})
+    causes = {c: v / ns for c, v in analysis.error_causes(scored, keys).items()}
+    rows.append(dict(noise=noise, snr=snr, **causes))
 pd.DataFrame(rows).fillna(0).to_csv(f"{a.out}/{a.tag}_error_causes.csv", index=False)
 
 for noise in sorted(set(metrics.noise) - {"clean"}):
