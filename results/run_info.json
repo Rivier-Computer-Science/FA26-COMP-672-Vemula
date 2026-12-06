@@ -26,5 +26,19 @@
   "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "processor": "x86_64",
   "gpu": "Tesla T4"
+ },
+ "test/whisper-base": {
+  "model": "openai/whisper-base",
+  "resolved_commit": null,
+  "device": "cuda",
+  "new_transcriptions": 2500,
+  "seconds": 305,
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "numpy": "2.4.6",
+  "machine": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "gpu": "Tesla T4"
  }
 }
