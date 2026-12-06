@@ -1,0 +1,36 @@
+{
+ "hum": {
+  "clean_wer": 0.058160504959422904,
+  "wer_at_noisiest": 0.06372107003306283,
+  "noisiest_snr": 0,
+  "wer_ratio_noisiest_vs_clean": 1.095607235142119,
+  "ci_excludes_zero_at_noisiest": false,
+  "first_snr_with_significant_increase": null,
+  "first_snr_by_category": {
+   "function": null,
+   "number": null,
+   "long_rare": null,
+   "other_content": null
+  },
+  "categories_degrading_earliest": [],
+  "criterion_met": false
+ },
+ "white": {
+  "clean_wer": 0.058160504959422904,
+  "wer_at_noisiest": 0.6734295160805526,
+  "noisiest_snr": 0,
+  "wer_ratio_noisiest_vs_clean": 11.578811369509035,
+  "ci_excludes_zero_at_noisiest": true,
+  "first_snr_with_significant_increase": 20,
+  "first_snr_by_category": {
+   "function": 10,
+   "number": 5,
+   "long_rare": 20,
+   "other_content": 10
+  },
+  "categories_degrading_earliest": [
+   "long_rare"
+  ],
+  "criterion_met": true
+ }
+}
