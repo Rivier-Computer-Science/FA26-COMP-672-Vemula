@@ -1,0 +1,10 @@
+noise,snr,similar_spelling_or_sound,other_substitution,short_word,inserted_word,dropped_word,number
+clean,0.0,127,105,24,55,24,3
+hum,20.0,388,307,73,159,58,15
+hum,10.0,419,314,81,156,66,12
+hum,5.0,414,324,74,152,81,12
+hum,0.0,427,355,87,157,95,16
+white,20.0,441,386,107,166,148,12
+white,10.0,675,793,288,288,186,23
+white,5.0,926,1561,622,759,332,34
+white,0.0,1125,3390,1508,2774,617,126
