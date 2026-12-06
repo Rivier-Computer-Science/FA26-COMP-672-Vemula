@@ -1,3 +1,7 @@
+# FA26-COMP-672-Vemula
+
+---
+
 # How does background noise affect speech-recognition errors?
 
 Controlled evaluation of a pretrained recognizer (**Whisper tiny**, used unchanged) on **LibriSpeech**
