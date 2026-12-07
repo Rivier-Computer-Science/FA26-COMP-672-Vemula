@@ -13,6 +13,7 @@ Author: Vindhya Vemula.
 
 ## Contents
 - [What is my own code vs. unchanged](#what-is-my-own-code-vs-unchanged)
+- [Project structure](#project-structure)
 - [Reproduce](#reproduce)
 - [Design decisions](#design-decisions-fixed-before-test-results-were-seen)
 - [Results](#results)
@@ -25,11 +26,15 @@ Author: Vindhya Vemula.
 |---|---|
 | noise generation and SNR mixing (`src/noise.py`), text normalization (`src/normalize.py`), alignment and WER (`src/score.py`), bootstrap (`src/stats.py`), word categories and analysis (`src/categories.py`, `src/analysis.py`), plots, scripts, tests | Whisper model and processor (Hugging Face `transformers`), LibriSpeech audio |
 
-**Project structure**
+## Project structure
+```
 .
 ├── README.md                  this file
+├── FAILURE_ANALYSIS.md        six annotated success and failure examples grouped by cause
 ├── LICENSE                    AGPL-3.0, from the course repository
 ├── requirements.txt           Python dependencies
+├── requirements-lock.txt      exact versions used for the experiments
+├── ENVIRONMENT.md             software, hardware, model commit hashes, seeds and settings
 ├── src/                       library code
 │   ├── config.py              all experiment settings: seeds, SNR levels, noise types, models, bootstrap size
 │   ├── data.py                LibriSpeech download, split IDs, speaker-overlap check, dev word frequencies
@@ -52,6 +57,7 @@ Author: Vindhya Vemula.
 ├── splits/                    fixed utterance IDs (dev, test) and dev word frequencies
 ├── results/                   predictions, metrics, category tables, figures, run_info.json
 └── data/                      downloaded LibriSpeech audio (not committed; recreate with make_splits.py)
+```
 
 ## Reproduce
 Works in Google Colab or on any machine. CPU is enough; a GPU is faster (about 0.1 s per transcription on a Colab T4).
@@ -78,6 +84,8 @@ python scripts/analyze.py --preds results/predictions_test_whisper-base.jsonl --
 python scripts/infer.py some_clip.wav --noise white --snr 5      # single clip, with input guards
 python scripts/demo.py                                           # optional Gradio demo (not part of the evidence)
 ```
+
+Exact library versions are in `requirements-lock.txt`; hardware, runtime, resolved model commit hashes, seeds and settings are in `ENVIRONMENT.md` (generated from `results/run_info.json` and `src/config.py`).
 
 `run_experiment.py` is resumable: finished transcriptions are cached in `results/predictions_*.jsonl`. The resolved model commit, library versions, hardware and runtime are saved in `results/run_info.json`. In Colab, put `!` before each command.
 
@@ -141,11 +149,11 @@ Full tables: `results/test_whisper-tiny_metrics.csv`, `results/test_whisper-tiny
 - **Sample size.** 250 utterances for tiny and 100 for base; number-word results rest on 56 tokens.
 
 ## Outputs
-`results/*_metrics.csv` (WER, CI, substitution/deletion/insertion rates, seed spread, minimal-normalization WER), `*_categories.csv`, `*_error_causes.csv`, `*_success_criterion.json`, `*_examples_*.md` (successes and failures for manual failure analysis), `figures/*.png`, `predictions_*.jsonl` (every transcript, with utterance ID, noise type, SNR and seed), `run_info.json`.
+`results/*_metrics.csv` (WER, CI, substitution/deletion/insertion rates, seed spread, minimal-normalization WER), `*_categories.csv`, `*_error_causes.csv`, `*_success_criterion.json`, `*_examples_*.md` (successes and failures for manual failure analysis), `FAILURE_ANALYSIS.md` (written failure analysis with utterance IDs), `figures/*.png`, `predictions_*.jsonl` (every transcript, with utterance ID, noise type, SNR and seed), `run_info.json`.
 
-## Acknowledgments 
-I ran the full pipeline in Google Colab, ran the unit tests, checked my scorer against `jiwer` (identical WER on the dev run), inspected the most frequent mismatches on dev-clean, and examined failure transcripts from the test run. 
+## Acknowledgments and AI assistance
+The code in this repository was drafted with Claude (Anthropic); I did not write it line by line. I chose the research question, the noise types and SNR levels, and the success criterion in my proposal. I set up the Colab environment and the GitHub repositories, ran the unit tests, ran the dev and test experiments and the Whisper base comparison, and checked my scorer against `jiwer` (identical WER on the dev run). I inspected the most frequent clean-audio mismatches on dev-clean and decided not to change the normalization rules. I also re-ran the analysis after noticing the error-cause counts were summed across noise seeds, and re-ran the tiny vs. base comparison on the same 100 utterances. I read the failure transcripts from the test run and can explain how noise mixing, normalization, scoring and the bootstrap work, and why the 0 dB results vary between noise draws.
 
-Reused libraries: PyTorch, Hugging Face Transformers, NumPy, SciPy, pandas, matplotlib, soundfile, jiwer .
-Data: LibriSpeech (Panayotov et al., 2015), from openslr.org/12 .
+Reused libraries: PyTorch, Hugging Face Transformers, NumPy, SciPy, pandas, matplotlib, soundfile, jiwer (test cross-check only).
+Data: LibriSpeech (Panayotov et al., 2015), from openslr.org/12, licensed under CC BY 4.0.
 Model: Whisper (Radford et al., 2023), `openai/whisper-tiny` and `openai/whisper-base`.
