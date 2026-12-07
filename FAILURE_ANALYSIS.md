@@ -15,7 +15,7 @@ The cases were chosen by me to illustrate different causes, not sampled at rando
 | Archaic words and names | `61-70970-0004` | clean | Errors on clean audio from rare and old-fashioned words |
 | Spelling differences | `6829-68769-0015` | clean | Errors that come from spelling conventions, not hearing |
 | Short words and merged words | `4507-16021-0032` | clean | Confusion between short function words and word boundaries |
-| Repetition loops | `{{ID_DAY}}`, `{{ID_MARY}}`, `{{ID_TOTAL}}` | 0 dB | The model repeats one word hundreds of times |
+| Repetition loops | `61-70970-0034`, `1995-1836-0013`, `4077-13751-0021` | 0 dB | The model repeats one word hundreds of times |
 
 ## Rare word fails first, then errors spread (`1089-134686-0018`, 41 reference words)
 On clean audio the transcript is perfect. At 10 dB there is one error: `an [arid->erud] pleasure`. At 0 dB there are 15 substitutions and 3 insertions (18 errors, about 44% of the words), for example `arid`->`error`, `pleasure`->`splitter`, `obscure`->`silent`, `silences`->`church`, `hear`->`fear` and `feel`->`fear`, plus inserted words such as `a pure`. Many content words are replaced by different words, and several function words change too (`in`->`and`, `of`->`with`).
@@ -37,7 +37,7 @@ Likely cause: the reference follows a colloquial spelling (`an`, `dunno`, `dyin`
 Six substitutions, one deletion and one insertion. Examples: `those who [weep->reap] [and->in] those who curse`, and `those who [-fast] [and->fasten] those who devour`, where two words (`fast and`) became one (`fasten`). Also `[to->two]` and `[where->are]`.
 Likely cause (hypothesis): short words like `and` and `in` are brief, unstressed and acoustically close, which fits the pattern from the dev set, where `and`->`in` was the most frequent substitution on clean audio (5 times). `fast and`->`fasten` is a boundary error, where two words were heard as one.
 
-## Repetition loops at 0 dB (`{{ID_DAY}}`, `{{ID_MARY}}`, `{{ID_TOTAL}}`)
+## Repetition loops at 0 dB (`61-70970-0034`, `1995-1836-0013`, `4077-13751-0021`)
 In some 0 dB clips the output repeats one word hundreds of times:
 - A 9-word reference (`NAY NAY LORDING ANSWERED WARRENTON WITH A HALF LAUGH`) produced 222 words beginning `Day, day, day, day...`.
 - A 14-word reference (`MARY TAYLOR HOWEVER RELATED THE TALE OF ZORA...`) produced 222 words of `Mary, Mary, Mary...`.
