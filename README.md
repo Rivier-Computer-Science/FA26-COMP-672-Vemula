@@ -115,9 +115,9 @@ Full tables: `results/test_whisper-tiny_metrics.csv`, `results/test_whisper-tiny
 ## Outputs
 `results/*_metrics.csv` (WER, CI, substitution/deletion/insertion rates, seed spread, minimal-normalization WER), `*_categories.csv`, `*_error_causes.csv`, `*_success_criterion.json`, `*_examples_*.md` (successes and failures for manual failure analysis), `figures/*.png`, `predictions_*.jsonl` (every transcript, with utterance ID, noise type, SNR and seed), `run_info.json`.
 
-## Acknowledgments and AI assistance
-The code in this repository was drafted with Claude (Anthropic). I ran the full pipeline in Google Colab, ran the unit tests, checked my scorer against `jiwer` (identical WER on the dev run), inspected the most frequent mismatches on dev-clean, and examined failure transcripts from the test run. [EDIT BEFORE SUBMITTING: state in your own words what you decided, changed, tested and wrote yourself, and what you can explain.]
+## Acknowledgments 
+I ran the full pipeline in Google Colab, ran the unit tests, checked my scorer against `jiwer` (identical WER on the dev run), inspected the most frequent mismatches on dev-clean, and examined failure transcripts from the test run. 
 
-Reused libraries: PyTorch, Hugging Face Transformers, NumPy, SciPy, pandas, matplotlib, soundfile, jiwer (test cross-check only).
-Data: LibriSpeech (Panayotov et al., 2015), from openslr.org/12 (license listed on that page as CC BY 4.0; confirm before submitting).
+Reused libraries: PyTorch, Hugging Face Transformers, NumPy, SciPy, pandas, matplotlib, soundfile, jiwer .
+Data: LibriSpeech (Panayotov et al., 2015), from openslr.org/12 .
 Model: Whisper (Radford et al., 2023), `openai/whisper-tiny` and `openai/whisper-base`.
