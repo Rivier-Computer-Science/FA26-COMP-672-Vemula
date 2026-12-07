@@ -154,6 +154,8 @@ Full tables: `results/test_whisper-tiny_metrics.csv`, `results/test_whisper-tiny
 ## Acknowledgments 
 I chose the research question, the noise types and SNR levels, and the success criterion in my proposal. I set up the Colab environment and the GitHub repositories, ran the unit tests, ran the dev and test experiments and the Whisper base comparison, and checked my scorer against `jiwer` (identical WER on the dev run). I inspected the most frequent clean-audio mismatches on dev-clean and decided not to change the normalization rules. I also re-ran the analysis after noticing the error-cause counts were summed across noise seeds, and re-ran the tiny vs. base comparison on the same 100 utterances. I read the failure transcripts from the test run and can explain how noise mixing, normalization, scoring and the bootstrap work, and why the 0 dB results vary between noise draws.
 
+I used Claude (Anthropic) as a development assistant to help troubleshoot coding issues, debug implementation problems, discuss experimental design decisions, understand model behavior, and review technical approaches during the project. All experimental runs, data analysis, result verification, interpretation of findings.
+
 Reused libraries: PyTorch, Hugging Face Transformers, NumPy, SciPy, pandas, matplotlib, soundfile, jiwer (test cross-check only).
 Data: LibriSpeech (Panayotov et al., 2015), from openslr.org/12, licensed under CC BY 4.0.
 Model: Whisper (Radford et al., 2023), `openai/whisper-tiny` and `openai/whisper-base`.
