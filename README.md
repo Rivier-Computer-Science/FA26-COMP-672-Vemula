@@ -25,6 +25,34 @@ Author: Vindhya Vemula.
 |---|---|
 | noise generation and SNR mixing (`src/noise.py`), text normalization (`src/normalize.py`), alignment and WER (`src/score.py`), bootstrap (`src/stats.py`), word categories and analysis (`src/categories.py`, `src/analysis.py`), plots, scripts, tests | Whisper model and processor (Hugging Face `transformers`), LibriSpeech audio |
 
+**Project structure**
+.
+├── README.md                  this file
+├── LICENSE                    AGPL-3.0, from the course repository
+├── requirements.txt           Python dependencies
+├── src/                       library code
+│   ├── config.py              all experiment settings: seeds, SNR levels, noise types, models, bootstrap size
+│   ├── data.py                LibriSpeech download, split IDs, speaker-overlap check, dev word frequencies
+│   ├── noise.py               white / hum / babble noise generation and SNR mixing
+│   ├── transcribe.py          Whisper wrapper (greedy decoding, English, transcribe)
+│   ├── normalize.py           text normalization applied to reference and hypothesis
+│   ├── score.py               word alignment and WER (substitutions, deletions, insertions)
+│   ├── stats.py               bootstrap confidence intervals and paired differences
+│   ├── categories.py          word categories (function, number, long/rare, other content)
+│   ├── analysis.py            scoring of saved predictions, tables, success criterion, failure examples
+│   ├── plots.py               figures
+│   └── audio_guard.py         input checks for empty, silent, corrupted or too-long audio
+├── scripts/                   command-line entry points, in execution order
+│   ├── make_splits.py         1. download data, fix utterance IDs
+│   ├── run_experiment.py      2. add noise, transcribe, save predictions (resumable)
+│   ├── analyze.py             3. metrics, bootstrap, categories, figures
+│   ├── infer.py               single-clip inference with input guards
+│   └── demo.py                optional Gradio demo (not part of the evidence)
+├── tests/                     unit tests and the jiwer cross-check
+├── splits/                    fixed utterance IDs (dev, test) and dev word frequencies
+├── results/                   predictions, metrics, category tables, figures, run_info.json
+└── data/                      downloaded LibriSpeech audio (not committed; recreate with make_splits.py)
+
 ## Reproduce
 Works in Google Colab or on any machine. CPU is enough; a GPU is faster (about 0.1 s per transcription on a Colab T4).
 
